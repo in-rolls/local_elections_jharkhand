@@ -74,3 +74,8 @@ verify:
 	$(PY) -m local_elections_jharkhand.build.release verify
 
 check: lint test sources verify bench
+
+.PHONY: year-first
+OUT ?= dist/year-first
+year-first:
+	python3 -m local_elections.tools.export_state_catalog "$(OUT)" .

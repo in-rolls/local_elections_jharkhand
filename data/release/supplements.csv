@@ -1,0 +1,5 @@
+source_table,n_rows,reason,sha256
+data/release/inferred/muse_spark_full_name.parquet,6432,"Linkage, profile or inference supplement",2ac5c9f73e6d7550293a545bc27a5f4e82ff2fa13b7f52e7ab39644860d6b0e4
+data/release/inferred/winner_woman_probability_2015.parquet,4109,"Linkage, profile or inference supplement",f5aefca9713a69ff42e192bd0c944d3c17dc02d0924c3607435833f1a458aa80
+data/release/inferred/winner_woman_probability_2022.parquet,4330,"Linkage, profile or inference supplement",04684314bb9491b983bf222f424d64a4582fd6de075d4274c9da37dd8c657746
+data/release/linkage/gp_2015_2022.parquet,3938,"Linkage, profile or inference supplement",2244d486d114a69096a97dbb62197be214eadd5db2a834de76e9801b4001dd40
