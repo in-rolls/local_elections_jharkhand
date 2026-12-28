@@ -147,3 +147,4 @@ data/raw/labels/local_elections_up/42fb6190469688fd558596460aef44282e37f6d2/data
 data/raw/municipal_2022/2558.pdf,,8ad14ba327d39bda803e68a2ed8c70c90367e8aca0d605fee36fc7e02312d2af,473922,,copy,in-rolls/local_elections@d712c79b:data/jharkhand/raw/2022_municipal/2558.pdf,2
 data/raw/municipal_2022/2559.pdf,,1cf5f5250f0675769eebaacd457e54138512f5ab90c9f80ac0f8819836562bff,591872,,copy,in-rolls/local_elections@d712c79b:data/jharkhand/raw/2022_municipal/2559.pdf,3
 data/raw/municipal_2022/2560.pdf,,7dcd9b4227a30b4edb5bd6134aac99fea6f04957782027b1c17b2ef5ab08f5bb,565502,,copy,in-rolls/local_elections@d712c79b:data/jharkhand/raw/2022_municipal/2560.pdf,3
+data/raw/urban_expansion/receipts.jsonl,,b3db2630c2dc91ba692cc1ff03d55725c4ab4da566376cd4fd35d46a5736c0e1,727,,access_log,in-rolls/local_elections_jharkhand@1f7ded2:data/raw/urban_expansion/receipts.jsonl,

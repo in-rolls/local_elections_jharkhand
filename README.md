@@ -2,11 +2,10 @@
 
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 
-Seat-level records of Jharkhand's 2015 and 2022 panchayat elections: for every
-gram panchayat (GP) head (*mukhiya*) seat in both years, and every 2015 ward
-member, panchayat samiti and zila parishad seat the gazettes print, the seat's
-reservation (caste category, and whether it was reserved for a woman) and the
-person elected. Every row carries `source_path` and `source_page`, the gazette
+These tables record the seat reservation (caste category and whether it was
+reserved for a woman) and the person elected. They cover gram panchayat
+(GP) heads (*mukhiya*) in 2015 and 2022 and the 2015 ward member, panchayat
+samiti and zila parishad seats recovered from the gazettes. Every row carries `source_path` and `source_page`, the gazette
 and the page it was read from, and the gazettes themselves are in `data/raw/`.
 
 Both years come from the same kind of document: **Form 23** (प्रपत्र-23,
@@ -52,11 +51,14 @@ m22 = pd.read_parquet("data/release/2022/mukhiya_results.parquet")
 m22.groupby("district")["reserved_woman"].mean()
 ```
 
-The seat key is `(district, block_no, gp_no)`, the numbers printed in the
-identifier. Block numbers agree across the two years except in Latehar, where
+For a one-to-one join, use the GP name and source page alongside the district,
+block number and GP number within each year. Dumka has a duplicated number
+in the 2015 release and Deoghar has 23 missing block numbers. See the
+[checked join](data/release/linkage/README.md#joining-the-released-tables).
+Block numbers agree across the two years except in Latehar, where
 2022's new सरयू block shifted the numbering;
 [release/linkage/](data/release/linkage/README.md) holds the 2015→2022 seat
-links (3,904, precision-first); the hand-coded block crosswalk they use is
+links (3,938, precision-first); the hand-coded block crosswalk they use is
 [manual/block_crosswalk_2015_2022.csv](data/manual/block_crosswalk_2015_2022.csv).
 
 ## Reproducing
@@ -73,6 +75,9 @@ make ocr-surya  # Apple Silicon only: re-run Surya OCR of the 2015 scans (~4 hou
 (`data/extracted/ocr_vision/<year>/`, one record per page with every text box
 and its coordinates; `data/extracted/ocr_surya_2015/`, Surya's HTML tables), so
 parsing can be rerun and reviewed anywhere.
+
+The committed tables predate the [Dumka erratum](data/README.md#coverage-and-known-problems).
+Keep the seat, link and inferred files from the same build together.
 
 The `infer` and `muse` dependency groups use different OpenAI SDK major versions
 and must be installed separately. `make sync` installs the local inference and
@@ -95,7 +100,7 @@ environment; run `make sync` again before using the local inference commands.
   pages whose Kruti Dev font was not embedded are read from the text layer.
   The 2015 member tiers use Surya instead
   ([`extract/ocr_surya_2015.py`](src/local_elections_jharkhand/extract/ocr_surya_2015.py)).
-- **Hand-keyed and corrected rows** live in `data/manual/2022/`, each citing
+- **Hand-keyed and corrected rows** live in `data/manual/<year>/`, each citing
   its page; Lohardaga 2022 (66 seats) is keyed by hand because its scan defeats
   OCR.
 - **GP counts.** The coverage reference is an LGD village-to-GP file

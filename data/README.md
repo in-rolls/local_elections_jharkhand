@@ -23,6 +23,7 @@ The folders follow the in-rolls [layout standard](https://github.com/in-rolls/lo
 | `release/2015/{ward_member,panchayat_samiti,zila_parishad}_results.parquet` | one row per 2015 member seat (`parse/members_2015.py`) |
 | `release/2022/panchayat_samiti_results.parquet` | 2022 samiti seats, a by-product of the Form 23 parse (not audited) |
 | `manual/2022/lohardaga_mukhiya.csv` | Lohardaga's 66 mukhiya seats keyed by hand from pages 3-5 (serial and page on every row) |
+| `manual/2015/identifier_corrections.csv` | Dumka page 12, applied on rebuild and exposed by the checked join |
 | `manual/2022/identifier_corrections.csv` | 5 block/GP numbers fixed from the page image (3 OCR misreads, 2 misprints), each with its evidence |
 | `manual/2022/missing_rows.csv` | 1 printed row OCR never saw, keyed from the image |
 | `manual/block_crosswalk_2015_2022.csv`, `manual/linkage_review_2015_2022.csv` | the hand-coded block crosswalk and the reviewed link decisions the 2015→2022 links use |
@@ -126,16 +127,21 @@ Form 23.
   every woman-reserved seat confirms (each gets a woman's name, and a shift of
   one row would give 2/2, a महिला seat, to कामील तोपनो). Block names come from
   the same gazette's samiti rows.
-- **2015: 4,137 rows.** Source ceilings: Pakur's PDF was produced with the
+- **2015: 4,142 rows.** Source ceilings: Pakur's PDF was produced with the
   identifier column outside the page (the text layer stops at 402 pt of 612),
   so no Pakur 2015 row carries a GP and none is in the table; Simdega's ten
   one-page files hold only GP 1 of each block (10 rows). Districts above the
-  LGD count (Palamu 278, Godda 201, Sahebganj 166, Chatra 154) have no repeated
+  LGD count (Palamu 283, Godda 201, Sahebganj 166, Chatra 154) have no repeated
   keys and probably reflect 2015 boundaries; not verified. Giridih (330/344)
   still has gaps in block 4 after the strip re-read.
-- **Block names**: 469 rows (2022) and 1,393 (2015) have no printed name the
+- **Block names**: 469 rows (2022) and 1,381 (2015) have no printed name the
   parser could tie to the number (a name the parser would give to two numbers
-  is dropped rather than guessed); the key is the number.
+  is dropped rather than guessed). Deoghar also has 23 missing block numbers.
+- **Dumka 2015 erratum.** In [the gazette](raw/2015/12.%20DUMKA%20MUKHIYA%20PSS/DUMKA%20MUKHIYA.pdf#page=12),
+  page 12, row 8 prints GP 08 in block 09. OCR read 03, also the number on
+  row 3. Row 8 is reserved for a woman and row 3 is open on this dimension.
+  The committed Parquet files retain the original keys. The [checked join](release/linkage/README.md#joining-the-released-tables)
+  supplies the corrected number. The next parse applies the same correction.
 - **Vacant seats**: 3 in 2022, 11 in 2015 (`vacant = 1`).
 
 ## Independent checks
@@ -146,15 +152,15 @@ Form 23.
 - **Text layer (2022).** Five gazettes decoded from Kruti Dev without OCR:
   caste 1,083/1,083, gender 1,106/1,107 on aligned rows.
 - **The second 2015 reading.** `parse/members_2015.py`'s mukhiya rows (the
-  pooled repository's parser, different code) agree with this table on 3,647
-  shared keys: caste 3,611/3,637, gender 3,610/3,615, winner names 0.973
+  pooled repository's parser, different code) agree with this table on 3,843
+  shared keys: caste 3,807/3,833, gender 3,806/3,811, winner names 0.9764
   character agreement.
   25 of the 26 caste disagreements are Jamtara, where both parsers first read
   अनु0जन0 जाति (an abbreviation of अनुसूचित जनजाति) as SC. Fixed here: Jamtara
   is 117 ST and 1 unreserved in both years, so the apparent 2015 to 2022 shift
   was a parsing error, not a change.
 - **2015 name match.** Of the 4,169 2022 GPs in blocks where 2015 has named
-  rows, 85.4% have an exact or near (ratio ≥ 85) match in the same block.
+  rows, 88.3% have an exact or near (ratio ≥ 85) match in the same block.
 
 <!-- checks:start -->
 

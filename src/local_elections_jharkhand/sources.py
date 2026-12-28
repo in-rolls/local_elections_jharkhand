@@ -3,7 +3,8 @@
 The raw files are committed: the 2015 and 2022 gazette PDFs, the 2022
 municipal notifications, the 2010 GP reservation table, and the recorded-sex
 label files the winner-sex model is fit on. The fetch log pins each by SHA-256
-and says where it came from. Every one is a byte-identical copy (`method` is
+and says where it came from. The municipal access log records failed requests.
+The other files are byte-identical copies (`method` is
 `copy`, `copied_from` names the repository, commit and path); nobody recorded
 the State Election Commission URLs, so `url` is blank rather than guessed.
 
