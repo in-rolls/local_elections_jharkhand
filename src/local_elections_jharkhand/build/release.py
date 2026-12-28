@@ -46,6 +46,7 @@ RELEASED = {
 INPUTS = [
     "raw/fetch_log.csv",
     "reference/lgd/lgd_jharkhand_village_gp.csv",
+    "manual/2015/identifier_corrections.csv",
     "manual/2022/lohardaga_mukhiya.csv",
     "manual/2022/identifier_corrections.csv",
     "manual/2022/missing_rows.csv",

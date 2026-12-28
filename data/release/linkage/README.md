@@ -3,11 +3,11 @@
 | File | Row |
 | --- | --- |
 | `gp_2015_2022.parquet` | a 2015 mukhiya seat paired with its 2022 seat |
-| `block_crosswalk_2015_2022.csv` | the hand-coded block crosswalk the links are blocked on |
-| `review_2015_2022.csv` | 263 links and 39 near-misses judged by hand |
-| `MANIFEST.json` | input and output hashes, matcher settings, every number below |
+| [Block crosswalk](../../manual/block_crosswalk_2015_2022.csv) | the hand-coded block crosswalk the links are blocked on |
+| [Review](../../manual/linkage_review_2015_2022.csv) | 263 links and 39 near-misses scored by Claude |
+| `MANIFEST.json` | input and output hashes, matcher settings, release summaries |
 
-Each side carries its seat key (`district`, `block_no`, `gp_no`, suffixed
+Each side carries its recorded identifiers (`district`, `block_no`, `gp_no`, suffixed
 `_2015` / `_2022`), the GP name as printed and folded, and the source page.
 `name_score` is the folded-name similarity, `serial_agrees` whether the printed
 GP numbers agree, `score` preclink's weighted score, `link_rule`
@@ -17,8 +17,29 @@ link states that two GP names agree inside crosswalked blocks; it is not an
 official identifier or proof of unchanged boundaries.
 
 The use is a comparison of seats with and without a 2015 women's quota on who
-wins in 2022. A wrong link adds noise and can bias it; a missing link only costs
-sample. Doubtful pairs are left unlinked.
+wins in 2022. Missing links can change the comparison. Pakur has no links and
+Simdega has only 10 of 94 seats in 2022. Doubtful pairs are left unlinked.
+
+## Joining the released tables
+
+```python
+from local_elections_jharkhand.linkage.linked_seats import linked_seats
+
+pairs = linked_seats()
+print(pairs["reserved_woman_2015"].value_counts(dropna=False))
+# 2,036 reserved, 1,870 open on this dimension, 32 unknown
+```
+
+Within each year match on district, block number, GP number, the original
+`gram_panchayat` and `source_page`. Require exactly one seat per endpoint.
+Pandas matches nulls. In SQL use `IS NOT DISTINCT FROM` for the block number
+to keep all 23 Deoghar links with unprinted 2015 block numbers.
+
+Using the first three fields alone in pandas gives 3,939 rows. Even adding
+the page counts the same 2022 outcome under both 2015 quota statuses in
+[Dumka](../../README.md#coverage-and-known-problems). Use `reviewed_gp_no_2015`
+for the corrected number and keep `gp_no_2015` for joins within this release.
+The original score and serial agreement describe the release as built.
 
 ## Block crosswalk
 
@@ -67,50 +88,56 @@ serial comparison (0.03); `filter(min_score, margin=0.05)`; `decide("hungarian")
 
 ## Results
 
-3,904 links (3,505 identical after folding, 399 fuzzy).
+3,938 links (3,609 identical after folding, 329 fuzzy).
 
 | District | 2015 GPs | 2022 GPs | Linked |
 | --- | ---: | ---: | ---: |
 | Bokaro | 245 | 249 | 243 |
 | Chatra | 154 | 151 | 146 |
 | Deoghar | 194 | 194 | 191 |
-| Dhanbad | 256 | 256 | 243 |
+| Dhanbad | 256 | 256 | 246 |
 | Dumka | 206 | 206 | 203 |
-| East Singhbhum | 230 | 231 | 209 |
+| East Singhbhum | 230 | 231 | 213 |
 | Garhwa | 187 | 189 | 182 |
 | Giridih | 330 | 344 | 312 |
 | Godda | 201 | 197 | 194 |
 | Gumla | 158 | 159 | 155 |
-| Hazaribagh | 253 | 250 | 220 |
+| Hazaribagh | 253 | 250 | 223 |
 | Jamtara | 118 | 118 | 102 |
-| Khunti | 86 | 86 | 73 |
+| Khunti | 86 | 86 | 74 |
 | Koderma | 107 | 105 | 95 |
 | Latehar | 110 | 115 | 108 |
 | Lohardaga | 66 | 66 | 60 |
 | Pakur | 0 | 125 | 0 |
-| Palamu | 278 | 265 | 245 |
+| Palamu | 283 | 265 | 263 |
 | Ramgarh | 125 | 125 | 123 |
 | Ranchi | 305 | 305 | 304 |
 | Sahebganj | 166 | 155 | 148 |
-| Seraikela Kharsawan | 135 | 132 | 128 |
+| Seraikela Kharsawan | 135 | 132 | 131 |
 | Simdega | 10 | 94 | 10 |
-| West Singhbhum | 217 | 217 | 210 |
+| West Singhbhum | 217 | 217 | 212 |
 
-## Precision (hand review)
+## Review of the links
 
-263 links drawn by band, the lower bands taken whole, and judged from both
-names, the block lists and the serials; `unsure` counts as incorrect. Bands are
-those of the final links; reviewed pairs that no longer link after the fixes
-the review prompted are not counted.
+The review file lists Claude as reviewer. Of 263 sampled pairs, 247 still
+match on district and both years' block and GP numbers. The 2015 name text
+changed for 34 of those pairs, including all six marked unsure. The table
+uses today's score bands and counts unsure as incorrect.
 
-| Band (name score) | Links | Reviewed | Correct | Precision | 95% CI (Wilson) |
-| --- | ---: | ---: | ---: | ---: | --- |
-| exact after folding | 3,505 | 100 | 100 | 100% | 96.3–100% |
-| fuzzy 0.95–1.00 | 312 | 50 | 50 | 100% | 92.9–100% |
-| 0.90–0.95 | 17 | 17 | 17 | 100% | 81.6–100% |
-| 0.85–0.90 | 26 | 25 | 25 | 100% | 86.7–100% |
-| 0.80–0.85 | 44 | 44 | 44 | 100% | 92.0–100% |
-| **All** | 3,904 | 236 | 236 | 100% | stratified lower bound 95.9% |
+| Band (name score) | Links | Reviewed | Marked correct |
+| --- | ---: | ---: | ---: |
+| exact after folding | 3,609 | 122 | 117 |
+| fuzzy 0.95–1.00 | 242 | 39 | 38 |
+| 0.90–0.95 | 17 | 16 | 16 |
+| 0.85–0.90 | 26 | 26 | 26 |
+| 0.80–0.85 | 44 | 44 | 44 |
+| **All** | 3,938 | 247 | 241 |
+
+Weighting each band's share marked correct by its share of the release
+gives 96.09%. The manifest also averages the bands' lower Wilson limits
+(90.46%). Neither calculation establishes current precision. The review
+helped set the threshold and veto rules, and the names have since changed.
+A fresh sample of the current links would be needed for independent validation.
 
 What the review changed: one incorrect link (Sahebganj 2015 गंगा प्रसाद प
 मध्य to 2022 गंगा प्रसाद पूरष मध्य, where प is पश्चिम) led to reading direction
@@ -118,25 +145,25 @@ abbreviations anywhere in a name and the OCR form पूरष; and the 0.75–0
 held five pairs whose 2015 name was cut off (unsure), which set the threshold at
 0.80 and added the prefix veto.
 
-Below the threshold: only 39 pairs score 0.60–0.80; all were reviewed and 33
-are the same GP (6 unsure, 0 incorrect). Lowering the threshold would buy about
-30 correct links at the cost of the truncated pairs.
+The original review also covered 39 near-misses (33 marked correct and
+6 unsure). Fifteen of these pairs now link by their recorded numbers.
+Those 39 cannot tell us how many more links a lower threshold would add today.
 
-## Independent check
+## Winner-name check
 
-Shares nothing with the GP names: whether the 2015 and 2022 winners have the same
-name (folded ratio ≥ 90; re-election or a family member), against random 2022
-partners within the same block group.
+Winner names were left out of the matching rule. The check compares names
+at a folded ratio of at least 90, then shuffles 2022 partners within block
+groups for comparison.
 
 | Links | Winner name shared |
 | --- | ---: |
-| all 3,904 | 9.6% |
-| identical folded GP names (3,505) | 9.7% |
-| fuzzy GP names (399) | 8.3% |
-| random pairs in the same block group | 0.9% |
+| all 3,938 | 9.73% |
+| identical folded GP names (3,609) | 9.89% |
+| fuzzy GP names (329) | 7.90% |
+| random pairs in the same block group | 0.84% |
 
-Fuzzy links share a winner almost as often as exact-name links, and ten times
-more often than random pairs, which is what correct fuzzy links would show.
+Both kinds of links share winner names more often than shuffled pairs.
+Names alone cannot establish reelection or unchanged boundaries.
 
 ```sh
 make links

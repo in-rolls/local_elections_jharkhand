@@ -957,11 +957,15 @@
   "inputs": [
     {
       "file": "raw/fetch_log.csv",
-      "sha256": "209e773877c72bbdedb9d8c0648d87109b115fb98590438f9a482f08e1b48b97"
+      "sha256": "1b497b58d4eb96258a9fcd687a48985b2e0641056bf9baae49f9416a2b18e0a1"
     },
     {
       "file": "reference/lgd/lgd_jharkhand_village_gp.csv",
       "sha256": "f4b8c27c2a42c089821964aae84329c6038fba0ec7ecd4019386a59869d4a3a8"
+    },
+    {
+      "file": "manual/2015/identifier_corrections.csv",
+      "sha256": "72c573a22983f2ba33d961a51e193d655d09e04a985b2b68dd9bf9199e897530"
     },
     {
       "file": "manual/2022/lohardaga_mukhiya.csv",
