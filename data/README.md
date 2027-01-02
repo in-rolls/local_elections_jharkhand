@@ -31,6 +31,7 @@ The folders follow the in-rolls [layout standard](https://github.com/in-rolls/lo
 | `build/winner_sex/`, `build/muse/` | the transliteration cache and the Muse call records behind `release/inferred/` |
 | `checks/handcheck_2022.csv` | 30 random 2022 rows transcribed by eye from page images |
 | `checks/text_layer_2022.csv` | 2022 rows decoded from five gazettes' Kruti Dev text layer, beside their OCR counterparts |
+| `checks/gp_links_to_review.csv` | 2015→2022 pairs the matcher left for a reader, with the reason |
 | `checks/gap_review_2022.csv` | every 2022 GP-number gap or repeat, opened on the page and classified |
 | `checks/bench_members_2015.json` | the 2015 member-tier parse's recorded baseline (`make bench`) |
 
@@ -168,7 +169,7 @@ Form 23.
 | [release/2015/zila_parishad_results.parquet](release/2015/zila_parishad_results.parquet) | 226 | A 2015 zila parishad seat |
 | [release/2022/mukhiya_results.parquet](release/2022/mukhiya_results.parquet) | 4,334 | A 2022 mukhiya seat (Form 23 OCR) |
 | [release/2022/panchayat_samiti_results.parquet](release/2022/panchayat_samiti_results.parquet) | 4,113 | One 2022 panchayat samiti seat per row |
-| [release/linkage/gp_2015_2022.parquet](release/linkage/gp_2015_2022.parquet) | 3,938 | A 2015 mukhiya seat linked to its 2022 seat |
+| [release/linkage/gp_2015_2022.parquet](release/linkage/gp_2015_2022.parquet) | 4,041 | A 2015 mukhiya seat linked to its 2022 seat |
 | [release/inferred/winner_woman_probability_2015.parquet](release/inferred/winner_woman_probability_2015.parquet) | 4,109 | 2015 winner, P(woman) |
 | [release/inferred/winner_woman_probability_2022.parquet](release/inferred/winner_woman_probability_2022.parquet) | 4,330 | 2022 winner, P(woman) |
 

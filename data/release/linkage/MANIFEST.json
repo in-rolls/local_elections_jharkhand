@@ -1,13 +1,12 @@
 {
   "purpose": "2015 to 2022 mukhiya seat links, precision first. A link states that two GP names agree inside crosswalked blocks, not that boundaries are unchanged.",
   "matcher": {
-    "preclink": "1.2.0",
-    "rapidfuzz": "3.14.6",
-    "name_threshold": 0.8,
-    "margin": 0.05,
-    "weights": {
-      "name": 0.97,
-      "serial": 0.03
+    "gp_match": "0.1.0",
+    "preclink": "1.2.1",
+    "name_share": 0.5,
+    "gp_no": {
+      "agree": 2.955,
+      "differ": -3.168
     }
   },
   "inputs": {
@@ -16,283 +15,174 @@
     "data/manual/block_crosswalk_2015_2022.csv": "afcdb0dff3cdbe9bbd9c3724d03133fee21b8fcb34409fe2c333504afc4ca931",
     "data/manual/linkage_review_2015_2022.csv": "832459325ad58ec13717042b1aa4f50b397f3d880c524a99d61222b3aca07ccd"
   },
-  "code_sha256": "6e1878e6b5334a3ef05e12de00abf45cc102884ebdbdbbe6723a565f01448f99",
+  "code_sha256": "8e0cf4ffeacca5673fc50813fef1ebb7a6aa3206d973d2fac00498e67c304424",
   "summary": {
-    "linked": 3938,
-    "exact_folded_name_links": 3609,
-    "fuzzy_name_links": 329,
-    "excluded_2015": {
-      "no_crosswalked_block": 1,
-      "blank_name": 15,
-      "name_repeated_in_group": 0
+    "linked": 4041,
+    "linked_by_name": 3947,
+    "linked_by_name_and_gp_no": 72,
+    "linked_by_reviewed": 22,
+    "to_review": 3,
+    "name_links_with_same_gp_no": 0.9577,
+    "winner_name_shared": {
+      "linked": 0.0968,
+      "random_in_group": 0.0079
     },
-    "excluded_2022": {
-      "no_crosswalked_block": 125,
-      "blank_name": 1,
-      "name_repeated_in_group": 0
-    },
-    "winner_name_shared_linked": 0.0973,
-    "winner_name_shared_exact_links": 0.0989,
-    "winner_name_shared_fuzzy_links": 0.079,
-    "winner_name_shared_random_in_group": 0.0084,
-    "precision": {
-      "bands": {
-        "0.80-0.85": {
-          "links": 44,
-          "reviewed": 44,
-          "correct": 44,
-          "precision": 1.0,
-          "ci95": [
-            0.9197,
-            1.0
-          ]
-        },
-        "0.85-0.90": {
-          "links": 26,
-          "reviewed": 26,
-          "correct": 26,
-          "precision": 1.0,
-          "ci95": [
-            0.8713,
-            1.0
-          ]
-        },
-        "0.90-0.95": {
-          "links": 17,
-          "reviewed": 16,
-          "correct": 16,
-          "precision": 1.0,
-          "ci95": [
-            0.8064,
-            1.0
-          ]
-        },
-        "0.95-1.00": {
-          "links": 242,
-          "reviewed": 39,
-          "correct": 38,
-          "precision": 0.9744,
-          "ci95": [
-            0.8682,
-            0.9955
-          ]
-        },
-        "exact": {
-          "links": 3609,
-          "reviewed": 122,
-          "correct": 117,
-          "precision": 0.959,
-          "ci95": [
-            0.9076,
-            0.9824
-          ]
-        }
-      },
-      "reviewed_links": 263,
-      "reviewed_still_linked": 247,
-      "estimate_stratified": 0.9609,
-      "lower_bound_stratified": 0.9046,
-      "near_misses_reviewed": 39,
-      "near_misses_correct": 33
+    "reviewed_right": 215,
+    "reviewed_right_and_linked": 214,
+    "half_hidden_by_name_alone": {
+      "links": 2928,
+      "wrong": 7
     },
     "by_district": [
       {
         "district": "Bokaro",
         "gps_2015": 245,
         "gps_2022": 249,
-        "linkable_2015": 244,
-        "linkable_2022": 249,
-        "linked": 243
+        "linked": 244
       },
       {
         "district": "Chatra",
         "gps_2015": 154,
         "gps_2022": 151,
-        "linkable_2015": 154,
-        "linkable_2022": 151,
-        "linked": 146
+        "linked": 151
       },
       {
         "district": "Deoghar",
         "gps_2015": 194,
         "gps_2022": 194,
-        "linkable_2015": 194,
-        "linkable_2022": 194,
-        "linked": 191
+        "linked": 194
       },
       {
         "district": "Dhanbad",
         "gps_2015": 256,
         "gps_2022": 256,
-        "linkable_2015": 256,
-        "linkable_2022": 256,
-        "linked": 246
+        "linked": 256
       },
       {
         "district": "Dumka",
         "gps_2015": 206,
         "gps_2022": 206,
-        "linkable_2015": 206,
-        "linkable_2022": 206,
-        "linked": 203
+        "linked": 206
       },
       {
         "district": "East Singhbhum",
         "gps_2015": 230,
         "gps_2022": 231,
-        "linkable_2015": 230,
-        "linkable_2022": 231,
-        "linked": 213
+        "linked": 228
       },
       {
         "district": "Garhwa",
         "gps_2015": 187,
         "gps_2022": 189,
-        "linkable_2015": 187,
-        "linkable_2022": 189,
-        "linked": 182
+        "linked": 184
       },
       {
         "district": "Giridih",
         "gps_2015": 330,
         "gps_2022": 344,
-        "linkable_2015": 330,
-        "linkable_2022": 344,
-        "linked": 312
+        "linked": 314
       },
       {
         "district": "Godda",
         "gps_2015": 201,
         "gps_2022": 197,
-        "linkable_2015": 201,
-        "linkable_2022": 197,
-        "linked": 194
+        "linked": 196
       },
       {
         "district": "Gumla",
         "gps_2015": 158,
         "gps_2022": 159,
-        "linkable_2015": 158,
-        "linkable_2022": 159,
-        "linked": 155
+        "linked": 158
       },
       {
         "district": "Hazaribagh",
         "gps_2015": 253,
         "gps_2022": 250,
-        "linkable_2015": 253,
-        "linkable_2022": 250,
-        "linked": 223
+        "linked": 243
       },
       {
         "district": "Jamtara",
         "gps_2015": 118,
         "gps_2022": 118,
-        "linkable_2015": 118,
-        "linkable_2022": 118,
-        "linked": 102
+        "linked": 118
       },
       {
         "district": "Khunti",
         "gps_2015": 86,
         "gps_2022": 86,
-        "linkable_2015": 74,
-        "linkable_2022": 86,
         "linked": 74
       },
       {
         "district": "Koderma",
         "gps_2015": 107,
         "gps_2022": 105,
-        "linkable_2015": 104,
-        "linkable_2022": 105,
-        "linked": 95
+        "linked": 99
       },
       {
         "district": "Latehar",
         "gps_2015": 110,
         "gps_2022": 115,
-        "linkable_2015": 110,
-        "linkable_2022": 115,
-        "linked": 108
+        "linked": 110
       },
       {
         "district": "Lohardaga",
         "gps_2015": 66,
         "gps_2022": 66,
-        "linkable_2015": 66,
-        "linkable_2022": 66,
-        "linked": 60
+        "linked": 66
       },
       {
         "district": "Pakur",
         "gps_2015": 0,
         "gps_2022": 125,
-        "linkable_2015": 0,
-        "linkable_2022": 0,
         "linked": 0
       },
       {
         "district": "Palamu",
         "gps_2015": 283,
         "gps_2022": 265,
-        "linkable_2015": 283,
-        "linkable_2022": 265,
         "linked": 263
       },
       {
         "district": "Ramgarh",
         "gps_2015": 125,
         "gps_2022": 125,
-        "linkable_2015": 125,
-        "linkable_2022": 125,
-        "linked": 123
+        "linked": 125
       },
       {
         "district": "Ranchi",
         "gps_2015": 305,
         "gps_2022": 305,
-        "linkable_2015": 305,
-        "linkable_2022": 305,
-        "linked": 304
+        "linked": 305
       },
       {
         "district": "Sahebganj",
         "gps_2015": 166,
         "gps_2022": 155,
-        "linkable_2015": 166,
-        "linkable_2022": 155,
-        "linked": 148
+        "linked": 154
       },
       {
         "district": "Seraikela Kharsawan",
         "gps_2015": 135,
         "gps_2022": 132,
-        "linkable_2015": 135,
-        "linkable_2022": 132,
         "linked": 131
       },
       {
         "district": "Simdega",
         "gps_2015": 10,
         "gps_2022": 94,
-        "linkable_2015": 10,
-        "linkable_2022": 93,
         "linked": 10
       },
       {
         "district": "West Singhbhum",
         "gps_2015": 217,
         "gps_2022": 217,
-        "linkable_2015": 217,
-        "linkable_2022": 217,
         "linked": 212
       }
     ],
     "file": {
       "path": "gp_2015_2022.parquet",
-      "rows": 3938,
-      "sha256": "2244d486d114a69096a97dbb62197be214eadd5db2a834de76e9801b4001dd40"
+      "rows": 4041,
+      "sha256": "c7138ff196c1ea2c6fa1756e111232f01426338155e09a8dbc6da75edd7a8b74"
     }
   }
 }

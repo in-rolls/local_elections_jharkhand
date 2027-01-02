@@ -3,17 +3,18 @@ name = "local-elections-jharkhand"
 version = "1.0.0"
 description = "Jharkhand gram panchayat head (mukhiya) reservations and winners, 2015 and 2022"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 authors = [{ name = "Gaurav Sood" }]
 license = "MIT"
 license-files = ["LICENSE"]
 keywords = ["Jharkhand", "elections", "panchayats", "mukhiya", "reservation", "data"]
 dependencies = [
+    "gp-match",
     "numpy>=2.3",
     "opencv-python-headless>=4.12",
     "pandas>=2.3",
     "pdfplumber>=0.11",
-    "preclink>=1.2.0",
+    "preclink",
     "pyarrow>=21",
     "rapidfuzz>=3.14",
 ]
@@ -42,12 +43,16 @@ ocr = ["ocrmac>=1.0 ; sys_platform == 'darwin'"]
 # needs this group.
 surya = ["savitr==0.3.0"]
 
+[tool.uv.sources]
+gp-match = { git = "https://github.com/in-rolls/gp_match", tag = "v0.1.0" }
+preclink = { git = "https://github.com/finite-sample/preclink", rev = "5a73d328d7db5b67d509a734c9a6386e10eef621" }
+
 [tool.uv]
 conflicts = [[{ group = "infer" }, { group = "muse" }]]
 
 [tool.ruff]
 line-length = 88
-target-version = "py312"
+target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "C4", "UP", "RUF"]
