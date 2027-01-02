@@ -72,7 +72,7 @@ Not used: reservation, the winner's sex, winner names.
 
 4,041 links. The earlier matcher made 3,938. The new one adds 105 and drops 2
 (नगंवा/नगवां and बैहरी/बहेरी in Hazaribagh 9, now listed for review). Of the added
-pairs, 34 have a list number after the name in 2015 (चापुड़िया-02), 13 have उत्तर
+pairs, 34 have a list number after the name in 2015 (चापुड़िया-02), 12 have उत्तर
 damaged by the 2015 font (उÙार), and 22 are near misses the hand review had
 already judged right.
 
