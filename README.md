@@ -56,7 +56,7 @@ The seat key is `(district, block_no, gp_no)`, the numbers printed in the
 identifier. Block numbers agree across the two years except in Latehar, where
 2022's new सरयू block shifted the numbering;
 [release/linkage/](data/release/linkage/README.md) holds the 2015→2022 seat
-links (4,041, precision-first); the hand-coded block crosswalk they use is
+links (4,040, precision-first); the hand-coded block crosswalk they use is
 [manual/block_crosswalk_2015_2022.csv](data/manual/block_crosswalk_2015_2022.csv).
 
 ## Reproducing

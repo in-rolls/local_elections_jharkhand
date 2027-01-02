@@ -1,7 +1,7 @@
 {
   "purpose": "2015 to 2022 mukhiya seat links, precision first. A link states that two GP names agree inside crosswalked blocks, not that boundaries are unchanged.",
   "matcher": {
-    "gp_match": "0.1.0",
+    "gp_match": "0.2.0",
     "preclink": "1.2.1",
     "name_share": 0.5,
     "gp_no": {
@@ -17,21 +17,21 @@
   },
   "code_sha256": "8e0cf4ffeacca5673fc50813fef1ebb7a6aa3206d973d2fac00498e67c304424",
   "summary": {
-    "linked": 4041,
-    "linked_by_name": 3947,
+    "linked": 4040,
+    "linked_by_name": 3946,
     "linked_by_name_and_gp_no": 72,
     "linked_by_reviewed": 22,
     "to_review": 3,
     "name_links_with_same_gp_no": 0.9577,
     "winner_name_shared": {
       "linked": 0.0968,
-      "random_in_group": 0.0079
+      "random_in_group": 0.0082
     },
     "reviewed_right": 215,
     "reviewed_right_and_linked": 214,
     "half_hidden_by_name_alone": {
-      "links": 2928,
-      "wrong": 7
+      "links": 2927,
+      "wrong": 6
     },
     "by_district": [
       {
@@ -146,7 +146,7 @@
         "district": "Ramgarh",
         "gps_2015": 125,
         "gps_2022": 125,
-        "linked": 125
+        "linked": 124
       },
       {
         "district": "Ranchi",
@@ -181,8 +181,8 @@
     ],
     "file": {
       "path": "gp_2015_2022.parquet",
-      "rows": 4041,
-      "sha256": "c7138ff196c1ea2c6fa1756e111232f01426338155e09a8dbc6da75edd7a8b74"
+      "rows": 4040,
+      "sha256": "7f2d071c55b5293da798f042cab459f2afaf6863773b7708ea7a128da85337c5"
     }
   }
 }
