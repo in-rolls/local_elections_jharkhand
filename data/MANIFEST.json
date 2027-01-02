@@ -672,8 +672,8 @@
     {
       "file": "release/linkage/gp_2015_2022.parquet",
       "description": "A 2015 mukhiya seat linked to its 2022 seat",
-      "sha256": "2244d486d114a69096a97dbb62197be214eadd5db2a834de76e9801b4001dd40",
-      "rows": 3938,
+      "sha256": "c7138ff196c1ea2c6fa1756e111232f01426338155e09a8dbc6da75edd7a8b74",
+      "rows": 4041,
       "schema": [
         {
           "name": "district_2015",
@@ -720,31 +720,15 @@
           "type": "large_string"
         },
         {
-          "name": "name_folded_2015",
-          "type": "large_string"
-        },
-        {
-          "name": "name_folded_2022",
-          "type": "large_string"
-        },
-        {
-          "name": "qualifiers",
-          "type": "large_string"
-        },
-        {
-          "name": "name_score",
+          "name": "name_log_odds",
           "type": "double"
         },
         {
-          "name": "serial_agrees",
-          "type": "bool"
-        },
-        {
-          "name": "score",
+          "name": "name_share",
           "type": "double"
         },
         {
-          "name": "link_rule",
+          "name": "link_basis",
           "type": "large_string"
         },
         {
@@ -1009,7 +993,7 @@
     },
     {
       "file": "release/linkage/MANIFEST.json",
-      "sha256": "0f28fe40b89f211cb046ccfc85996bd407ffa99e1ff1fec3a58e43a7243387d8"
+      "sha256": "84d454d9f8862e19ee1047ba96943f1fe2e025573a48b3abe42be70e95276412"
     },
     {
       "file": "release/inferred/MANIFEST.json",
