@@ -807,7 +807,7 @@ http = [
 [[package]]
 name = "gp-match"
 version = "0.2.0"
-source = { git = "https://github.com/in-rolls/gp_match?rev=fd74f2d0183eade1351f2aa5c37bbff75c209855#fd74f2d0183eade1351f2aa5c37bbff75c209855" }
+source = { git = "https://github.com/in-rolls/gp_match?tag=v0.2.0#b87633dce8a9aee493de361e74344b791a4f5b5d" }
 dependencies = [
     { name = "pandas" },
     { name = "polars" },
@@ -1259,7 +1259,7 @@ surya = [
 
 [package.metadata]
 requires-dist = [
-    { name = "gp-match", git = "https://github.com/in-rolls/gp_match?rev=fd74f2d0183eade1351f2aa5c37bbff75c209855" },
+    { name = "gp-match", git = "https://github.com/in-rolls/gp_match?tag=v0.2.0" },
     { name = "numpy", specifier = ">=2.3" },
     { name = "opencv-python-headless", specifier = ">=4.12" },
     { name = "pandas", specifier = ">=2.3" },
