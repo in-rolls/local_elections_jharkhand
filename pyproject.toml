@@ -44,7 +44,7 @@ ocr = ["ocrmac>=1.0 ; sys_platform == 'darwin'"]
 surya = ["savitr==0.3.0"]
 
 [tool.uv.sources]
-gp-match = { git = "https://github.com/in-rolls/gp_match", tag = "v0.1.0" }
+gp-match = { git = "https://github.com/in-rolls/gp_match", tag = "v0.2.0" }
 preclink = { git = "https://github.com/finite-sample/preclink", rev = "5a73d328d7db5b67d509a734c9a6386e10eef621" }
 
 [tool.uv]

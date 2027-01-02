@@ -70,7 +70,7 @@ Not used: reservation, the winner's sex, winner names.
 
 ## Results
 
-4,041 links. The earlier matcher made 3,938. The new one adds 105 and drops 2
+4,040 links. The earlier matcher made 3,938. The new one adds 104 and drops 2
 (नगंवा/नगवां and बैहरी/बहेरी in Hazaribagh 9, now listed for review). Of the added
 pairs, 34 have a list number after the name in 2015 (चापुड़िया-02), 12 have उत्तर
 damaged by the 2015 font (उÙार), and 22 are near misses the hand review had
@@ -96,7 +96,7 @@ already judged right.
 | Lohardaga | 66 | 66 | 66 |
 | Pakur | 0 | 125 | 0 |
 | Palamu | 283 | 265 | 263 |
-| Ramgarh | 125 | 125 | 125 |
+| Ramgarh | 125 | 125 | 124 |
 | Ranchi | 305 | 305 | 305 |
 | Sahebganj | 166 | 155 | 154 |
 | Seraikela Kharsawan | 135 | 132 | 131 |
@@ -109,7 +109,7 @@ already judged right.
 unchanged since), 214 are linked. The one link it judged wrong is not.
 
 **Hidden GPs.** With half the GPs on each side hidden, many have no true partner
-left to find. By name alone, 7 of 2,928 links (0.2%) were ones the full lists
+left to find. By name alone, 6 of 2,927 links (0.2%) were ones the full lists
 don't make.
 
 **Winners.** Whether the 2015 and 2022 winners share a name (re-election or a
